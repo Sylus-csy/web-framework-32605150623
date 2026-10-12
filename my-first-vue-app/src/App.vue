@@ -1,66 +1,67 @@
 <template>
   <div id="app">
-    <h1>记事本 notes-app · 第 2 章实验</h1>
-    <NoteCard />
-    <hr />
-    <h2>📝 记事本雏形（综合任务）</h2>
+    <h1>ch02-fundamentals｜第 2 章实验台</h1>
+    <p class="muted">第 03 课上半场（2.5.3—2.8）：修饰符串联 · 计算属性 · 侦听器 · 样式绑定</p>
 
-    <input v-model="newNote" placeholder="输入笔记内容" @keyup.enter="addNote" />
-    <button @click="addNote">添加</button>
-    <br />
-    <label><input type="radio" value="高" v-model="priority" /> 高</label>
-    <label><input type="radio" value="中" v-model="priority" /> 中</label>
-    <label><input type="radio" value="低" v-model="priority" /> 低</label>
-    <br />
-    <label><input type="checkbox" value="待办" v-model="tags" /> 待办</label>
-    <label><input type="checkbox" value="灵感" v-model="tags" /> 灵感</label>
+    <nav class="lab-nav">
+      <a href="#exp-01">01 修饰符串联</a>
+      <a href="#exp-02">02 计算属性</a>
+      <a href="#exp-03">03 侦听器</a>
+      <a href="#exp-04">04 样式绑定</a>
+    </nav>
 
-    <p>实时展示 → 内容：{{ newNote }}｜优先级：{{ priority }}｜标签：{{ tags.join('、') || '（未选）' }}</p>
-
-    <ul>
-      <li v-for="(note, index) in notes" :key="note.id">
-        {{ index + 1 }}. {{ note.text }} 【{{ note.priority }}】{{ note.tags.join('/') }}
-        <button @click="notes.splice(index, 1)">删除</button>
-      </li>
-    </ul>
-
-    <p v-if="notes.length === 0">暂无笔记，快添加一条吧</p>
-    <p v-show="notes.length > 0">共 {{ notes.length }} 条</p>
-    
-    <hr />
-    <h2>🎯 事件实验室（2.4—2.5）</h2>
-    <EventLab />
+    <!-- 一个小实验一个 section：id 与菜单锚点对应，先占位、逐实验填充 -->
+    <section id="exp-01"><ModifierChainLab /></section>
+    <section id="exp-02"><ComputedLab /></section>
+    <section id="exp-03"><WatchLab /></section>
+    <section id="exp-04"><StyleBindingLab /></section>
   </div>
 </template>
 
 <script>
-import NoteCard from './components/NoteCard.vue'
-import EventLab from './components/EventLab.vue'
+import ModifierChainLab from './experiments/01-modifier-chain/ModifierChainLab.vue'
+import ComputedLab from './experiments/02-computed/ComputedLab.vue'
+import WatchLab from './experiments/03-watch/WatchLab.vue'
+import StyleBindingLab from './experiments/04-style-binding/StyleBindingLab.vue'
+
 export default {
-  components: { NoteCard,EventLab },
-  data() {
-    return {
-      newNote: '',      // 输入框内容
-      priority: '中',    // 优先级（单选，单值）
-      tags: [],         // 标签（复选，数组）
-      notes: [],        // 笔记列表：{ id, text, priority, tags }
-      nextId: 1         // 唯一 id 发号器
-    }
-  },
-  methods: {
-    addNote() {
-      if (!this.newNote.trim()) return            // 空内容不添加
-      this.notes.push({
-        id: this.nextId++,                        // 唯一 id：:key 的规范取值
-        text: this.newNote.trim(),
-        priority: this.priority,
-        tags: [...this.tags]                      // 复制一份，避免和表单联动
-      })
-      this.newNote = ''
-    }
-  }
+  name: 'App',
+    components: { ModifierChainLab, ComputedLab, WatchLab,StyleBindingLab }
 }
+
+
 </script>
+
+<style scoped>
+.lab-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0 20px;
+}
+
+.lab-nav a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  border: 1px solid var(--primary);
+  border-radius: 999px;
+  padding: 3px 14px;
+  font-size: 14px;
+}
+
+.lab-nav a:hover {
+  background: var(--primary-bg);
+}
+
+section {
+  margin: 18px 0;
+}
+
+.muted {
+  color: var(--muted);
+  margin-top: 0;
+}
+</style>
 
 
 
