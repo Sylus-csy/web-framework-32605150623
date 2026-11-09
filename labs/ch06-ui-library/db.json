@@ -1,0 +1,35 @@
+{
+  "books": [
+    {
+      "id": "1",
+      "title": "Vue.js实战",
+      "author": "张三",
+      "price": 59.8
+    },
+    {
+      "id": "2",
+      "title": "JavaScript高级程序设计",
+      "author": "李四",
+      "price": 99
+    },
+    {
+      "id": "3",
+      "title": "CSS世界",
+      "author": "王五",
+      "price": 45
+    },
+    {
+      "id": "4",
+      "title": "Node.js开发指南",
+      "author": "赵六",
+      "price": 68
+    },
+    {
+      "title": "如何拿下185纯情男大",
+      "author": "佳怡",
+      "price": 0.99,
+      "id": "2IJywkcYtkU"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
